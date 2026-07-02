@@ -55,6 +55,19 @@ cmake -B build && cmake --build build --config Release
 
 MSVC 직접 빌드: `cl /std:c++17 /EHsc /W4 /utf-8 ...` (경고 없이 컴파일됩니다)
 
+### Visual Studio Code에서 실행
+
+C/C++ 확장(ms-vscode.cpptools)만 있으면 됩니다. 이 폴더를 VS Code로 열고:
+
+| 동작 | 방법 |
+|---|---|
+| 빌드 | `Ctrl+Shift+B` → `빌드 (MSVC)` — vswhere로 VS를 자동 탐색해 빌드(`build.bat`) |
+| 실행·디버그 | `F5` → `demo 실행/디버그` — 빌드·데이터 변환 후 demo를 디버거로 실행 |
+| 변환 툴 디버그 | 실행 구성에서 `tablegen 실행/디버그` 선택 |
+
+`build.bat`은 Visual Studio 2019/2022(C++ 빌드 도구 포함) 설치를 자동으로 찾으므로
+경로 수정 없이 어느 PC에서든 동작합니다. 산출물은 `bin/`에 생성됩니다(/Zi 디버그 정보 포함).
+
 ## 동작 데모 출력
 
 ```

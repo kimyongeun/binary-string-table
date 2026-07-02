@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "demo 실행/디버그",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\bin\\demo.exe",
+            "args": ["data_out"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "preLaunchTask": "데이터 변환 (tablegen)"
+        },
+        {
+            "name": "tablegen 실행/디버그",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\bin\\tablegen.exe",
+            "args": ["data", "data_out", "3"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "preLaunchTask": "빌드 (MSVC)"
+        }
+    ]
+}

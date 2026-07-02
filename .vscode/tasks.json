@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "빌드 (MSVC)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\build.bat",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": "$msCompile",
+            "presentation": { "reveal": "always", "clear": true }
+        },
+        {
+            "label": "데이터 변환 (tablegen)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\bin\\tablegen.exe",
+            "args": ["data", "data_out", "3"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "빌드 (MSVC)",
+            "problemMatcher": []
+        }
+    ]
+}

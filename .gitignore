@@ -1,5 +1,7 @@
 build/
+bin/
 data_out/
 *.obj
 *.exe
 *.pdb
+*.ilk
