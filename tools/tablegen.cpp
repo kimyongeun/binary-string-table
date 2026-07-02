@@ -22,6 +22,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 namespace fs = std::filesystem;
 using namespace strtbl;
 
@@ -214,6 +218,10 @@ namespace
 
 int main(int argc, char** argv)
 {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8); // 한국어 등 UTF-8 콘솔 출력 (소스·데이터 모두 UTF-8)
+#endif
+
     if (argc < 3)
     {
         std::cerr << "사용법: tablegen <csv_dir> <out_dir> [contentVersion]\n";
